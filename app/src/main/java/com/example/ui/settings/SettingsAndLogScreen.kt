@@ -733,7 +733,7 @@ fun SettingsScreen(
         if (cameras.isEmpty()) Text("Save your camera's shutter speeds and aperture range.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         else TextButton(onClick = { viewModel.selectCameraSetup(null) }, enabled = !saving) { Text("Use without a saved camera") }
       }
-      items(cameras, key = { it.id }) { camera ->
+      items(cameras, key = { "camera-${it.id}" }) { camera ->
         Row(Modifier.fillMaxWidth().selectable(
           selected = currentCamera?.id == camera.id, enabled = !saving, role = Role.RadioButton,
           onClick = { viewModel.selectCameraSetup(camera.id) }
@@ -812,7 +812,7 @@ fun SettingsScreen(
           }
         }
       }
-      items(stocks, key = { it.id }) { film ->
+      items(stocks, key = { "stock-${it.id}" }) { film ->
         Row(
           Modifier.fillMaxWidth().clickable { filmDetailsId = film.id },
           verticalAlignment = Alignment.CenterVertically
